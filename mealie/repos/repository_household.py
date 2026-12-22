@@ -86,8 +86,7 @@ class RepositoryHousehold(GroupRepositoryGeneric[HouseholdOut, Household]):
 
         if isinstance(slug_or_id, UUID):
             return self.get_one(slug_or_id)
-        else:
-            return self.get_one(slug_or_id, key="slug")
+        return self.get_one(slug_or_id, key="slug")
 
     def statistics(self, group_id: UUID4, household_id: UUID4) -> HouseholdStatistics:
         def model_count(model: type[SqlAlchemyBase], *, filter_household: bool = True) -> int:
