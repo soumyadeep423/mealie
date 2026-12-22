@@ -18,5 +18,4 @@ class LocaleContextMiddleware(BaseHTTPMiddleware):
         # Set context for this request
         set_locale_context(translator, locale_config)
 
-        response = await call_next(request)
-        return response
+        return await call_next(request)
