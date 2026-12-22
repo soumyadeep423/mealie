@@ -42,7 +42,7 @@ class BodySizeLimitMiddleware:
             if message["type"] == "http.request":
                 received += len(message.get("body", b""))
                 if received > self.max_body_size:
-                    raise BodyTooLargeError()
+                    raise BodyTooLargeError
             return message
 
         async def tracking_send(message: Message) -> None:
