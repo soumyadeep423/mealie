@@ -81,7 +81,7 @@ def get_numeric(value: str | bytes | int | float, native_expected_type: str) -> 
 def from_unix_seconds(seconds: int | float) -> datetime:
     if seconds > MAX_NUMBER:
         return datetime.max.replace(tzinfo=UTC)
-    elif seconds < -MAX_NUMBER:
+    if seconds < -MAX_NUMBER:
         return datetime.min.replace(tzinfo=UTC)
 
     while abs(seconds) > MS_WATERSHED:
