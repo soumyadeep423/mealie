@@ -191,10 +191,15 @@ class NLPParser(ABCIngredientParser):
 
         substitutions: list[RecipeIngredientSubstitution] = []
         for extra in extra_ingredients:
-            if extra.food and not extra.quantity and not extra.unit and not extra.note:
-                if food_match := self.data_matcher.find_food_match(extra.food):
-                    substitutions.append(RecipeIngredientSubstitution(substitute_food_id=food_match.id))
-                    continue
+            if (
+                extra.food
+                and not extra.quantity
+                and not extra.unit
+                and not extra.note
+                and (food_match := self.data_matcher.find_food_match(extra.food))
+            ):
+                substitutions.append(RecipeIngredientSubstitution(substitute_food_id=food_match.id))
+                continue
 
             if extra.display:
                 substitutions.append(RecipeIngredientSubstitution(note=extra.display))
