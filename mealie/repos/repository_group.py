@@ -1,3 +1,4 @@
+import contextlib
 from collections.abc import Iterable
 from typing import cast
 from uuid import UUID
@@ -58,10 +59,8 @@ class RepositoryGroup(RepositoryGeneric[GroupOut, Group]):
 
     def get_by_slug_or_id(self, slug_or_id: str | UUID) -> GroupOut | None:
         if isinstance(slug_or_id, str):
-            try:
+            with contextlib.suppress(ValueError):
                 slug_or_id = UUID(slug_or_id)
-            except ValueError:
-                pass
 
         if isinstance(slug_or_id, UUID):
             return self.get_one(slug_or_id)
