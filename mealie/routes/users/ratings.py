@@ -1,3 +1,4 @@
+import contextlib
 from functools import cached_property
 from uuid import UUID
 
@@ -22,10 +23,8 @@ class UserRatingsController(BaseUserController):
     def get_recipe_or_404(self, slug_or_id: str | UUID):
         """Fetches a recipe by slug or id, or raises a 404 error if not found."""
         if isinstance(slug_or_id, str):
-            try:
+            with contextlib.suppress(ValueError):
                 slug_or_id = UUID(slug_or_id)
-            except ValueError:
-                pass
 
         if isinstance(slug_or_id, UUID):
             recipe = self.group_recipes.get_one(slug_or_id, key="id")
