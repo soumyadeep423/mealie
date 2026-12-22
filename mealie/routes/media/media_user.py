@@ -20,5 +20,4 @@ async def get_user_image(user_id: UUID4, file_name: str):
 
     if recipe_image.exists():
         return FileResponse(recipe_image, media_type="image/webp")
-    else:
-        raise not_found()
+    raise not_found()
