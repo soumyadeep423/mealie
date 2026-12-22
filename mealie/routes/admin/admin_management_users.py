@@ -45,7 +45,7 @@ class AdminUserManagementRoutes(BaseAdminController):
     def create_one(self, data: UserIn):
         if self.repos.users.get_by_username(data.username):
             raise HTTPException(status.HTTP_409_CONFLICT, {"message": self.t("exceptions.username-conflict-error")})
-        elif self.repos.users.get_one(data.email, "email"):
+        if self.repos.users.get_one(data.email, "email"):
             raise HTTPException(status.HTTP_409_CONFLICT, {"message": self.t("exceptions.email-conflict-error")})
 
         data.password = security.hash_password(data.password)
