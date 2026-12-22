@@ -47,6 +47,8 @@ class UserApiTokensController(BaseUserController):
         if new_token_in_db:
             return new_token_in_db
 
+        return None
+
     @router.delete("/api-tokens/{token_id}", response_model=DeleteTokenResponse)
     def delete_api_token(self, token_id: int):
         """Delete api_token from the Database"""
