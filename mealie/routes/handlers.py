@@ -19,7 +19,7 @@ def register_debug_handler(app: FastAPI):
     settings = get_app_settings()
 
     if settings.PRODUCTION and not settings.TESTING:
-        return
+        return None
 
     @app.exception_handler(RequestValidationError)
     async def validation_exception_handler(request: Request, exc: RequestValidationError):
