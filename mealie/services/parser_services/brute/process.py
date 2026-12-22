@@ -41,10 +41,7 @@ def parse_amount(ing_str) -> tuple[float, str, str]:
         if ing_str[end] in string.digits:
             return True
 
-        if check_char(ing_str[end], ".", ",", "/") and end + 1 < len(ing_str) and ing_str[end + 1] in string.digits:
-            return True
-
-        return False
+        return check_char(ing_str[end], ".", ",", "/") and end + 1 < len(ing_str) and ing_str[end + 1] in string.digits
 
     amount = 0.0
     unit = ""
