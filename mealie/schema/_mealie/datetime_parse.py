@@ -116,8 +116,7 @@ def parse_date(value: date | str | bytes | int | float) -> date:
     if isinstance(value, date):
         if isinstance(value, datetime):
             return value.date()
-        else:
-            return value
+        return value
 
     number = get_numeric(value, "date")
     if number is not None:
