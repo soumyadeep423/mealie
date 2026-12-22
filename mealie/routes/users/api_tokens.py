@@ -62,5 +62,4 @@ class UserApiTokensController(BaseUserController):
         if token.user_id == self.user.id:
             deleted_token = self.repos.api_tokens.delete(token_id)
             return DeleteTokenResponse(token_delete=deleted_token.name)
-        else:
-            raise forbidden()
+        raise forbidden()
