@@ -27,7 +27,7 @@ class RepositoryFood(GroupRepositoryGeneric[IngredientFoodOut, IngredientFoodMod
         return q.options(with_expression(IngredientFoodModel.recipe_count, count_sq))
 
     def _get_food(self, id: UUID4) -> IngredientFoodModel:
-        stmt = select(self.model).filter_by(**self._filter_builder(**{"id": id}))
+        stmt = select(self.model).filter_by(**self._filter_builder(id=id))
         return self.session.execute(stmt).scalars().one()
 
     def get_empty(self) -> Sequence[IngredientFoodModel]:
