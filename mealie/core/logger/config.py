@@ -53,15 +53,14 @@ def configured_logger(
 
     if config_override:
         __conf = _load_config(config_override, substitutions)
+    elif mode == "production":
+        __conf = _load_config(__dir / "logconf.prod.json", substitutions)
+    elif mode == "development":
+        __conf = _load_config(__dir / "logconf.dev.json", substitutions)
+    elif mode == "testing":
+        __conf = _load_config(__dir / "logconf.test.json", substitutions)
     else:
-        if mode == "production":
-            __conf = _load_config(__dir / "logconf.prod.json", substitutions)
-        elif mode == "development":
-            __conf = _load_config(__dir / "logconf.dev.json", substitutions)
-        elif mode == "testing":
-            __conf = _load_config(__dir / "logconf.test.json", substitutions)
-        else:
-            raise ValueError(f"Invalid mode: {mode}")
+        raise ValueError(f"Invalid mode: {mode}")
 
     logging_config.dictConfig(config=__conf)
     return logging.getLogger()
