@@ -32,8 +32,6 @@ from .recipe_service import RecipeService
 class AIProviderNotEnabledError(Exception):
     """Raised when the group hasn't configured the AI provider a request needs."""
 
-    pass
-
 
 class DocumentReadError(Exception):
     """Raised with an already-translated message, naming the file, when an uploaded document can't be read."""
