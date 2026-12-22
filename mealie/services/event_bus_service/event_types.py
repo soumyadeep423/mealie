@@ -139,12 +139,6 @@ class EventShoppingListData(EventDocumentDataBase):
     shopping_list_id: UUID4
 
 
-class EventShoppingListItemData(EventDocumentDataBase):
-    document_type: EventDocumentType = EventDocumentType.shopping_list_item
-    shopping_list_id: UUID4
-    shopping_list_item_id: UUID4
-
-
 class EventShoppingListItemBulkData(EventDocumentDataBase):
     document_type: EventDocumentType = EventDocumentType.shopping_list_item
     shopping_list_id: UUID4
