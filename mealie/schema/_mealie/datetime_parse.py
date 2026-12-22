@@ -127,7 +127,7 @@ def parse_date(value: date | str | bytes | int | float) -> date:
 
     match = date_re.match(value)  # type: ignore
     if match is None:
-        raise DateError()
+        raise DateError
 
     kw = {k: int(v) for k, v in match.groupdict().items()}
 
