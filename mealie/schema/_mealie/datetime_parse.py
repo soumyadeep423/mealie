@@ -93,7 +93,7 @@ def from_unix_seconds(seconds: int | float) -> datetime:
 def _parse_timezone(value: str | None, error: type[Exception]) -> None | int | timezone:
     if value == "Z":
         return UTC
-    elif value is not None:
+    if value is not None:
         offset_mins = int(value[-2:]) if len(value) > 3 else 0
         offset = 60 * int(value[1:3]) + offset_mins
         if value[0] == "-":
