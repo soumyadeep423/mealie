@@ -210,7 +210,7 @@ def parse_datetime(value: datetime | str | bytes | int | float) -> datetime:
     try:
         return datetime(**kw_)  # type: ignore # noqa DTZ001
     except ValueError as e:
-        raise DateTimeError() from e
+        raise DateTimeError from e
 
 
 def parse_duration(value: str | bytes | int | float) -> timedelta:
