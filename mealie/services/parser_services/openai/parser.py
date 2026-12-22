@@ -70,10 +70,7 @@ class OpenAIParser(ABCIngredientParser):
         # Not all ingredients will have a food and/or unit,
         # so if either is missing we fall back to overall confidence.
         overall_confidence = self._calculate_overall_confidence(original_text, ing.display)
-        if ing.food:
-            food_conf = 1.0
-        else:
-            food_conf = overall_confidence
+        food_conf = 1.0 if ing.food else overall_confidence
 
         if ing.unit:
             unit_conf = 1.0
