@@ -27,8 +27,7 @@ async def get_recipe_img(recipe_id: UUID4, file_name: ImageType = ImageType.orig
 
     if recipe_image.exists():
         return FileResponse(recipe_image, media_type="image/webp")
-    else:
-        raise not_found()
+    raise not_found()
 
 
 @router.get("/{recipe_id}/images/timeline/{timeline_event_id}/{file_name}")
