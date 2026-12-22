@@ -65,5 +65,4 @@ async def get_recipe_asset(recipe_id: UUID4, file_name: str):
             content_disposition_type="attachment",
             headers={"X-Content-Type-Options": "nosniff"},
         )
-    else:
-        raise not_found()
+    raise not_found()
