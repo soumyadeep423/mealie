@@ -166,5 +166,4 @@ def merge_quantity_and_unit[T: IngredientUnitCreate](
 
     if str(merged_u) == PINT_UNIT_1_TXT:
         return merged_q, unit_1
-    else:
-        return merged_q, unit_2
+    return merged_q, unit_2
