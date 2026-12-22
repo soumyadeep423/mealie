@@ -25,8 +25,7 @@ class OpenAIParser(ABCIngredientParser):
         parsed_qty = parsed_qty or 0
         if parsed_qty == expected_qty:
             return 1
-        else:
-            return 0
+        return 0
 
     def _calculate_note_conf(self, original_text: str, note: str | None) -> float:
         """
