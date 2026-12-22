@@ -27,8 +27,7 @@ class RecipeSharedController(BaseUserController):
     def get_all(self, recipe_id: UUID4 | None = None):
         if recipe_id:
             return self.repo.multi_query({"recipe_id": recipe_id}, override_schema=RecipeShareTokenSummary)
-        else:
-            return self.repo.get_all(override=RecipeShareTokenSummary)
+        return self.repo.get_all(override=RecipeShareTokenSummary)
 
     @router.post("", response_model=RecipeShareTokenOut, status_code=201)
     def create_one(self, data: RecipeShareTokenCreate) -> RecipeShareTokenOut:
