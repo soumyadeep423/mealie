@@ -236,7 +236,7 @@ def parse_duration(value: str | bytes | int | float) -> timedelta:
         raise TypeError("invalid type; expected timedelta, string, bytes, int or float") from e
 
     if not match:
-        raise DurationError()
+        raise DurationError
 
     kw = match.groupdict()
     sign = -1 if kw.pop("sign", "+") == "-" else 1
