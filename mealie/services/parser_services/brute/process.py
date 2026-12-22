@@ -54,10 +54,7 @@ def parse_amount(ing_str) -> tuple[float, str, str]:
         end += 1
 
     if end > 0:
-        if "/" in ing_str[:end]:
-            amount = parse_fraction(ing_str[:end])
-        else:
-            amount = float(ing_str[:end].replace(",", "."))
+        amount = parse_fraction(ing_str[:end]) if "/" in ing_str[:end] else float(ing_str[:end].replace(",", "."))
     else:
         amount = parse_fraction(ing_str[0])
         end += 1
