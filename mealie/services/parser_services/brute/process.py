@@ -18,14 +18,13 @@ def parse_fraction(x):
     if len(x) == 1 and "fraction" in unicodedata.decomposition(x):
         frac_split = unicodedata.decomposition(x[-1:]).split()
         return float((frac_split[1]).replace("003", "")) / float((frac_split[3]).replace("003", ""))
-    else:
-        frac_split = x.split("/")
-        if len(frac_split) != 2:
-            raise ValueError
-        try:
-            return int(frac_split[0]) / int(frac_split[1])
-        except ZeroDivisionError as e:
-            raise ValueError from e
+    frac_split = x.split("/")
+    if len(frac_split) != 2:
+        raise ValueError
+    try:
+        return int(frac_split[0]) / int(frac_split[1])
+    except ZeroDivisionError as e:
+        raise ValueError from e
 
 
 def parse_amount(ing_str) -> tuple[float, str, str]:
