@@ -59,7 +59,7 @@ class AdminAboutController(BaseAdminController):
             ldap_ready=settings.LDAP_ENABLED,
             ldap_disabled=not settings.LDAP_AUTH_ENABLED,
             base_url_set=settings.BASE_URL != "http://localhost:8080",
-            is_up_to_date=APP_VERSION == "develop" or APP_VERSION == "nightly" or get_latest_version() == APP_VERSION,
+            is_up_to_date=APP_VERSION in {"develop", "nightly"} or get_latest_version() == APP_VERSION,
             oidc_ready=settings.OIDC_READY,
             oidc_disabled=not settings.OIDC_AUTH_ENABLED,
             reverse_proxy_auth_ready=settings.REVERSE_PROXY_AUTH_READY,
