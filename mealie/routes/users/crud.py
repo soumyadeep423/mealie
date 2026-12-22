@@ -30,8 +30,7 @@ class UserController(BaseUserController):
         user_rating = self.repos.user_ratings.get_by_user_and_recipe(self.user.id, recipe_id)
         if user_rating:
             return user_rating
-        else:
-            raise not_found("User has not rated this recipe")
+        raise not_found("User has not rated this recipe")
 
     @user_router.get("/self/favorites", response_model=UserRatings[UserRatingSummary])
     def get_logged_in_user_favorites(self):
