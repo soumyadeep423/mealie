@@ -72,7 +72,7 @@ def parse_amount(ing_str) -> tuple[float, str, str]:
                 unit = ing_str[end:]
 
     # i dont know any unit that starts with ( or - so its likely an alternative like 1L (500ml) Water or 2-3
-    if unit.startswith("(") or unit.startswith("-"):
+    if unit.startswith(("(", "-")):
         unit = ""
         note = ing_str
 
