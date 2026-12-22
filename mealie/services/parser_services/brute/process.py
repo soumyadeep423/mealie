@@ -111,7 +111,7 @@ def parse_ingredient(tokens) -> tuple[str, str]:
         if start == 0:
             # the whole list is wrapped in brackets -> assume it is an error (e.g. assumed first argument was the unit)  # noqa: E501
             raise ValueError
-        elif start < 0:
+        if start < 0:
             # no opening bracket anywhere -> just ignore the last bracket
             ingredient, note = parse_ingredient_with_comma(tokens)
         else:
