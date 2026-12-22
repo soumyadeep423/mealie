@@ -1,3 +1,4 @@
+import contextlib
 import shutil
 from functools import cached_property
 
@@ -148,10 +149,8 @@ class RecipeTimelineEventsController(BaseCrudController):
         self._check_event_belongs_to_user(item_id)
         event = self.mixins.delete_one(item_id)
         if event.image_dir.exists():
-            try:
+            with contextlib.suppress(FileNotFoundError):
                 shutil.rmtree(event.image_dir)
-            except FileNotFoundError:
-                pass
 
         recipe = self.group_recipes.get_one(event.recipe_id, "id")
         if recipe:
