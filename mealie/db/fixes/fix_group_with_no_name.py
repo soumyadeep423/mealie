@@ -9,10 +9,7 @@ logger = root_logger.get_logger("init_db")
 
 
 def _do_fix(session: Session, group: Group, counter: int):
-    if counter:
-        new_name = f"{group.id} ({counter})"
-    else:
-        new_name = str(group.id)
+    new_name = f"{group.id} ({counter})" if counter else str(group.id)
 
     group.name = new_name
     group.slug = slugify(group.name)
