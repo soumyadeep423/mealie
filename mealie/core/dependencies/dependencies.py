@@ -32,37 +32,6 @@ credentials_exception = HTTPException(
 )
 
 
-def is_logged_in(token: str = Depends(oauth2_scheme_soft_fail), session=Depends(generate_session)) -> bool:
-    """
-    When you need to determine if the user is logged in, but don't need the user, you can use this
-    function to return a boolean value to represent if the user is logged in. No Auth exceptions are raised
-    if the user is not logged in. This behavior is not the same as 'get_current_user'
-
-    Args:
-        token (str, optional): [description]. Defaults to Depends(oauth2_scheme_soft_fail).
-        session ([type], optional): [description]. Defaults to Depends(generate_session).
-
-    Returns:
-        bool: True = Valid User / False = Not User
-    """
-    try:
-        payload = jwt.decode(token, settings.SECRET, algorithms=[ALGORITHM])
-        user_id: str = payload.get("sub")
-        long_token: str = payload.get("long_token")
-
-        if long_token is not None:
-            try:
-                if validate_long_live_token(session, token, payload.get("id")):
-                    return True
-            except Exception:
-                return False
-
-        return user_id is not None
-
-    except Exception:
-        return False
-
-
 def get_public_group(group_slug: str = fastapi.Path(...), session=Depends(generate_session)) -> GroupOut:
     repos = get_repositories(session)
     group = repos.groups.get_by_slug_or_id(group_slug)
