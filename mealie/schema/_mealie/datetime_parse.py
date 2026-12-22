@@ -159,7 +159,7 @@ def parse_time(value: time | str | bytes | int | float) -> time:
 
     match = time_re.match(value)  # type: ignore
     if match is None:
-        raise TimeError()
+        raise TimeError
 
     kw = match.groupdict()
     if kw["microsecond"]:
