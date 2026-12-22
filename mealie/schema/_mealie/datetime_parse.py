@@ -151,7 +151,7 @@ def parse_time(value: time | str | bytes | int | float) -> time:
     if number is not None:
         if number >= 86400:
             # doesn't make sense since the time time loop back around to 0
-            raise TimeError()
+            raise TimeError
         return (datetime.min.replace(tzinfo=UTC) + timedelta(seconds=number)).time()
 
     if isinstance(value, bytes):
