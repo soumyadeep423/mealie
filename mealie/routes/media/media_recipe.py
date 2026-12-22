@@ -44,8 +44,7 @@ async def get_recipe_timeline_event_img(
 
     if timeline_event_image.exists():
         return FileResponse(timeline_event_image, media_type="image/webp")
-    else:
-        raise not_found()
+    raise not_found()
 
 
 @router.get("/{recipe_id}/assets/{file_name}")
