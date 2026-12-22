@@ -134,7 +134,7 @@ def parse_date(value: date | str | bytes | int | float) -> date:
     try:
         return date(**kw)
     except ValueError as e:
-        raise DateError() from e
+        raise DateError from e
 
 
 def parse_time(value: time | str | bytes | int | float) -> time:
