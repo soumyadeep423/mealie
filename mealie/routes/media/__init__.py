@@ -19,5 +19,4 @@ async def get_validation_text():
 
     if file.exists():
         return file
-    else:
-        raise HTTPException(status_code=404, detail="File not found")
+    raise HTTPException(status_code=404, detail="File not found")
