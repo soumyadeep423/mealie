@@ -13,7 +13,7 @@ from .base import SourceCompiler, SourceType
 
 def _looks_like_json(content: str) -> bool:
     stripped = content.lstrip()
-    return stripped.startswith("{") or stripped.startswith("[")
+    return stripped.startswith(("{", "["))
 
 
 def _looks_like_html(content: str) -> bool:
