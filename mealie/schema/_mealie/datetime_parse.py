@@ -197,7 +197,7 @@ def parse_datetime(value: datetime | str | bytes | int | float) -> datetime:
 
     match = datetime_re.match(value)  # type: ignore
     if match is None:
-        raise DateTimeError()
+        raise DateTimeError
 
     kw = match.groupdict()
     if kw["microsecond"]:
