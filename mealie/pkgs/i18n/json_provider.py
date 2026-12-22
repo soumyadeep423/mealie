@@ -20,7 +20,7 @@ class JsonProvider:
         values = [v.strip() for v in value.split("|")]
         if len(values) == 1:
             return value
-        elif len(values) == 2:
+        if len(values) == 2:
             return values[0] if count == 1 else values[1]
         elif len(values) == 3:
             if count == 0:
