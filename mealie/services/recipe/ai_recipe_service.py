@@ -36,8 +36,6 @@ class AIProviderNotEnabledError(Exception):
 class DocumentReadError(Exception):
     """Raised with an already-translated message, naming the file, when an uploaded document can't be read."""
 
-    pass
-
 
 class AIRecipeService(RecipeService):
     """Creates recipes from arbitrary source material by running the recipe import workflow."""
