@@ -172,7 +172,7 @@ def parse_time(value: time | str | bytes | int | float) -> time:
     try:
         return time(**kw_)  # type: ignore
     except ValueError as e:
-        raise TimeError() from e
+        raise TimeError from e
 
 
 def parse_datetime(value: datetime | str | bytes | int | float) -> datetime:
