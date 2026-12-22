@@ -72,10 +72,7 @@ class OpenAIParser(ABCIngredientParser):
         overall_confidence = self._calculate_overall_confidence(original_text, ing.display)
         food_conf = 1.0 if ing.food else overall_confidence
 
-        if ing.unit:
-            unit_conf = 1.0
-        else:
-            unit_conf = overall_confidence
+        unit_conf = 1.0 if ing.unit else overall_confidence
 
         return IngredientConfidence(
             average=(qty_conf + unit_conf + food_conf + note_conf) / 4,
