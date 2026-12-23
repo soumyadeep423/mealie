@@ -27,8 +27,6 @@ class InvalidDomainError(Exception):
     Raised when a request targets a disallowed (e.g. local/internal) address.
     """
 
-    ...
-
 
 def _normalize(ip: IPAddress) -> IPAddress:
     # Unwrap IPv4-mapped IPv6 (e.g. ::ffff:127.0.0.1) so a mapped address can't
