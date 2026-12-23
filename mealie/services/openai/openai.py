@@ -538,8 +538,7 @@ class OpenAIService(BaseService):
             if not use_system_message:
                 message = f"{prompt}\n\n{message}"
             user_messages: list[dict] = [{"type": "text", "text": message}]
-            for attachment in attachments or []:
-                user_messages.append(attachment.build_message())
+            user_messages.extend(attachment.build_message() for attachment in attachments or [])
 
             return await self._get_raw_response(
                 prompt, user_messages, response_schema, provider, use_system_message=use_system_message
