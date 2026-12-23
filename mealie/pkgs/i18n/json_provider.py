@@ -26,8 +26,7 @@ class JsonProvider:
             if count == 0:
                 return values[0]
             return values[1] if count == 1 else values[2]
-        else:
-            return values[0]
+        return values[0]
 
     def t(self, key: str, default=None, **kwargs) -> str:
         keys = key.split(".")
