@@ -210,43 +210,43 @@ class AlchemyExporter(BaseService):
 
         del db_dump["alembic_version"]
         """Restores all data from dictionary into the database"""
-        with self.engine.begin() as connection:
-            with ForeignKeyDisabler(connection, self.engine.dialect.name, logger=self.logger):
-                data = self.convert_types(db_dump)
+        with (
+            self.engine.begin() as connection,
+            ForeignKeyDisabler(connection, self.engine.dialect.name, logger=self.logger),
+        ):
+            data = self.convert_types(db_dump)
 
-                self.meta.reflect(bind=self.engine)
-                for table_name, rows in data.items():
-                    if not rows:
-                        continue
-                    table = self.meta.tables[table_name]
-                    rows = self.clean_rows(db_dump, table, rows)
+            self.meta.reflect(bind=self.engine)
+            for table_name, rows in data.items():
+                if not rows:
+                    continue
+                table = self.meta.tables[table_name]
+                rows = self.clean_rows(db_dump, table, rows)
 
-                    connection.execute(table.delete())
-                    connection.execute(insert(table), rows)
-                if self.engine.dialect.name == "postgresql":
-                    # Restore postgres sequence numbers
-                    sequences = [
-                        ("api_extras_id_seq", "api_extras"),
-                        ("group_meal_plans_id_seq", "group_meal_plans"),
-                        ("ingredient_food_extras_id_seq", "ingredient_food_extras"),
-                        ("invite_tokens_id_seq", "invite_tokens"),
-                        ("long_live_tokens_id_seq", "long_live_tokens"),
-                        ("notes_id_seq", "notes"),
-                        ("password_reset_tokens_id_seq", "password_reset_tokens"),
-                        ("recipe_assets_id_seq", "recipe_assets"),
-                        ("recipe_ingredient_ref_link_id_seq", "recipe_ingredient_ref_link"),
-                        ("recipe_nutrition_id_seq", "recipe_nutrition"),
-                        ("recipe_settings_id_seq", "recipe_settings"),
-                        ("recipes_ingredients_id_seq", "recipes_ingredients"),
-                        ("server_tasks_id_seq", "server_tasks"),
-                        ("shopping_list_extras_id_seq", "shopping_list_extras"),
-                        ("shopping_list_item_extras_id_seq", "shopping_list_item_extras"),
-                    ]
+                connection.execute(table.delete())
+                connection.execute(insert(table), rows)
+            if self.engine.dialect.name == "postgresql":
+                # Restore postgres sequence numbers
+                sequences = [
+                    ("api_extras_id_seq", "api_extras"),
+                    ("group_meal_plans_id_seq", "group_meal_plans"),
+                    ("ingredient_food_extras_id_seq", "ingredient_food_extras"),
+                    ("invite_tokens_id_seq", "invite_tokens"),
+                    ("long_live_tokens_id_seq", "long_live_tokens"),
+                    ("notes_id_seq", "notes"),
+                    ("password_reset_tokens_id_seq", "password_reset_tokens"),
+                    ("recipe_assets_id_seq", "recipe_assets"),
+                    ("recipe_ingredient_ref_link_id_seq", "recipe_ingredient_ref_link"),
+                    ("recipe_nutrition_id_seq", "recipe_nutrition"),
+                    ("recipe_settings_id_seq", "recipe_settings"),
+                    ("recipes_ingredients_id_seq", "recipes_ingredients"),
+                    ("server_tasks_id_seq", "server_tasks"),
+                    ("shopping_list_extras_id_seq", "shopping_list_extras"),
+                    ("shopping_list_item_extras_id_seq", "shopping_list_item_extras"),
+                ]
 
-                    sql = "\n".join(
-                        [f"SELECT SETVAL('{seq}', (SELECT MAX(id) FROM {table}));" for seq, table in sequences]
-                    )
-                    connection.execute(text(dedent(sql)))
+                sql = "\n".join([f"SELECT SETVAL('{seq}', (SELECT MAX(id) FROM {table}));" for seq, table in sequences])
+                connection.execute(text(dedent(sql)))
 
         # Dispose this exporter's engine to release connections back to the database.
         # This prevents connection pool exhaustion when init_db.main() needs connections.
