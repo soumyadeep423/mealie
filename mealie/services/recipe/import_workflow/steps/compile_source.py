@@ -106,9 +106,12 @@ class CompileSourceStep(WorkflowStep):
 
         # share/short links aren't recognized as videos until after redirects; give URL
         # compilers a second chance with the landing URL before reading the page as HTML
-        if ctx.resolved_url and ctx.resolved_url != ctx.input.url:
-            if compiled := await self._compile(ctx, SourceType.URL):
-                return compiled
+        if (
+            ctx.resolved_url
+            and ctx.resolved_url != ctx.input.url
+            and (compiled := await self._compile(ctx, SourceType.URL))
+        ):
+            return compiled
 
         return await self._compile_content(ctx, page_content)
 
