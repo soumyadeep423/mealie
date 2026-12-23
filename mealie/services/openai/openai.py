@@ -305,10 +305,9 @@ class OpenAIService(BaseService):
                 raise OpenAINotEnabledException("No audio provider set")
             return self.audio_provider
 
-        else:
-            if not self.default_provider:
-                raise OpenAINotEnabledException("No default provider set")
-            return self.default_provider
+        if not self.default_provider:
+            raise OpenAINotEnabledException("No default provider set")
+        return self.default_provider
 
     @classmethod
     def _get_default_prompt_file(cls, name: str) -> Path:
