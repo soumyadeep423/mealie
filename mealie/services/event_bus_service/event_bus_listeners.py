@@ -83,9 +83,7 @@ class AppriseEventListener(EventListenerBase):
             )
 
             urls = [notifier.apprise_url for notifier in notifiers if getattr(notifier.options, event.event_type.name)]
-            urls = AppriseEventListener.update_urls_with_event_data(urls, event)
-
-        return urls
+            return AppriseEventListener.update_urls_with_event_data(urls, event)
 
     def publish_to_subscribers(self, event: Event, subscribers: list[str]) -> None:
         self.publisher.publish(event, subscribers)
