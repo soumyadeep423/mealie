@@ -24,10 +24,7 @@ class SearchFilter:
     def _normalize_search(cls, search: str, normalize_characters: bool) -> str:
         search = search.translate(str.maketrans(cls.punctuation, " " * len(cls.punctuation)))
 
-        if normalize_characters:
-            search = unidecode(search).lower().strip()
-        else:
-            search = search.strip()
+        search = unidecode(search).lower().strip() if normalize_characters else search.strip()
 
         return search
 
