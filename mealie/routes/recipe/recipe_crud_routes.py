@@ -279,10 +279,11 @@ class RecipeController(BaseRecipeController):
         if isinstance(ex, exceptions.RateLimitError):
             return self.t("exceptions.rate-limit-error")
 
-        if isinstance(ex, NoRecipeDataError | AIProviderNotEnabledError | DocumentReadError | InvalidMealieExportError):
+        if isinstance(
+            ex, NoRecipeDataError | AIProviderNotEnabledError | DocumentReadError | InvalidMealieExportError
+        ) and (message := str(ex)):
             # these are raised with an already-translated message
-            if message := str(ex):
-                return message
+            return message
 
         if isinstance(ex, OpenAINotEnabledException):
             return self.t("recipe.import-errors.ai-not-enabled")
