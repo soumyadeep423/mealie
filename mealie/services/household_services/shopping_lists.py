@@ -506,11 +506,7 @@ class ShoppingListService:
                 food_id = None
                 label_id = None
 
-            if isinstance(ingredient.unit, IngredientUnitOut):
-                unit_id = ingredient.unit.id
-
-            else:
-                unit_id = None
+            unit_id = ingredient.unit.id if isinstance(ingredient.unit, IngredientUnitOut) else None
 
             new_item = ShoppingListItemCreate(
                 shopping_list_id=list_id,
