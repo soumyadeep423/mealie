@@ -147,7 +147,7 @@ class RecipeController(BaseRecipeController):
         if thrownType == exceptions.PermissionDenied:
             self.logger.error("Permission Denied on recipe controller action")
             raise forbidden("Permission Denied")
-        elif thrownType == exceptions.NoEntryFound:
+        if thrownType == exceptions.NoEntryFound:
             self.logger.error("No Entry Found on recipe controller action")
             raise not_found("No Entry Found")
         elif thrownType == sqlalchemy.exc.IntegrityError:
