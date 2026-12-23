@@ -49,10 +49,7 @@ class BackupContents:
         if not self.data_directory.is_dir():
             return False
 
-        if not self.tables.is_file():
-            return False
-
-        return True
+        return self.tables.is_file()
 
     def schema_version(self) -> str:
         tables = self.read_tables()
