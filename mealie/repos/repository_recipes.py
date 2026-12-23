@@ -186,12 +186,10 @@ class RepositoryRecipes(RecipeSuggestionMixin, HouseholdRepositoryGeneric[Recipe
     def delete_many(self, values: Iterable) -> list[RecipeOut]:
         query = self._query().filter(self.model.slug.in_(values)).filter_by(**self._filter_builder())
         recipes_in_db = self.session.execute(query).unique().scalars().all()
-        results: list[RecipeOut] = []
 
         # we create a delete statement for each row
         # we don't delete the whole query in one statement because postgres doesn't cascade correctly
-        for recipe_in_db in recipes_in_db:
-            results.append(self._delete_recipe(recipe_in_db))
+        results: list[RecipeOut] = [self._delete_recipe(recipe_in_db) for recipe_in_db in recipes_in_db]
 
         try:
             self.session.commit()
