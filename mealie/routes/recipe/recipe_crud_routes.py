@@ -150,7 +150,7 @@ class RecipeController(BaseRecipeController):
         if thrownType == exceptions.NoEntryFound:
             self.logger.error("No Entry Found on recipe controller action")
             raise not_found("No Entry Found")
-        elif thrownType == sqlalchemy.exc.IntegrityError:
+        if thrownType == sqlalchemy.exc.IntegrityError:
             self.logger.error("SQL Integrity Error on recipe controller action")
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST, detail=ErrorResponse.respond(message="Recipe already exists")
