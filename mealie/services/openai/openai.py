@@ -513,7 +513,7 @@ class OpenAIService(BaseService):
             if choice.finish_reason == "length":
                 raise openai.LengthFinishReasonError(completion=completion)
             if choice.finish_reason == "content_filter":
-                raise openai.ContentFilterFinishReasonError()
+                raise openai.ContentFilterFinishReasonError
 
         if not completion.choices:
             return None
