@@ -25,8 +25,7 @@ class JsonProvider:
         if len(values) == 3:
             if count == 0:
                 return values[0]
-            else:
-                return values[1] if count == 1 else values[2]
+            return values[1] if count == 1 else values[2]
         else:
             return values[0]
 
