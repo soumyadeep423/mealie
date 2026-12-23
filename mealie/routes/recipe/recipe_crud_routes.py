@@ -175,12 +175,11 @@ class RecipeController(BaseRecipeController):
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail=ErrorResponse.respond(message="Unable to generate recipe slug"),
             )
-        else:
-            self.logger.error("Unknown Error on recipe controller action")
-            self.logger.exception(ex)
-            raise HTTPException(
-                status_code=500, detail=ErrorResponse.respond(message="Unknown Error", exception=ex.__class__.__name__)
-            )
+        self.logger.error("Unknown Error on recipe controller action")
+        self.logger.exception(ex)
+        raise HTTPException(
+            status_code=500, detail=ErrorResponse.respond(message="Unknown Error", exception=ex.__class__.__name__)
+        )
 
     # =======================================================================
     # URL Scraping Operations
