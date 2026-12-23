@@ -35,7 +35,7 @@ class RepositoryUnit(GroupRepositoryGeneric[IngredientUnitOut, IngredientUnitMod
         return self._standardized_unit_map
 
     def _get_unit(self, id: UUID4) -> IngredientUnitModel:
-        stmt = select(self.model).filter_by(**self._filter_builder(**{"id": id}))
+        stmt = select(self.model).filter_by(**self._filter_builder(id=id))
         return self.session.execute(stmt).scalars().one()
 
     def _add_standardized_unit(self, data: BaseModel | dict) -> dict:
