@@ -63,7 +63,7 @@ async def lifespan_fn(_: FastAPI) -> AsyncGenerator[None]:
       - https://fastapi.tiangolo.com/advanced/events/
     """
     logger.info("start: database initialization")
-    import mealie.db.init_db as init_db
+    from mealie.db import init_db
 
     init_db.main()
     logger.info("end: database initialization")
