@@ -141,10 +141,7 @@ class WebhookEventListener(EventListenerBase):
         if not (event.event_type == EventTypes.webhook_task and isinstance(event.document_data, EventWebhookData)):
             return []
 
-        scheduled_webhooks = self.get_scheduled_webhooks(
-            event.document_data.webhook_start_dt, event.document_data.webhook_end_dt
-        )
-        return scheduled_webhooks
+        return self.get_scheduled_webhooks(event.document_data.webhook_start_dt, event.document_data.webhook_end_dt)
 
     def publish_to_subscribers(self, event: Event, subscribers: list[WebhookOut]) -> None:
         with self.ensure_repos(self.group_id, self.household_id) as repos:
