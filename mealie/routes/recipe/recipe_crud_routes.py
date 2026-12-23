@@ -169,7 +169,7 @@ class RecipeController(BaseRecipeController):
                     message=f"{ex}. PUT replaces the entire recipe; use PATCH to update only some fields."
                 ),
             )
-        elif thrownType == exceptions.SlugError:
+        if thrownType == exceptions.SlugError:
             self.logger.error("Failed to generate a valid slug from recipe name")
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
