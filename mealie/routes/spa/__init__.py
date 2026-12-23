@@ -202,9 +202,8 @@ def content_with_meta(group_slug: str, recipe: RecipeOut) -> str:
     global __contents
     contents = __contents  # make a local copy so we don't modify the global contents
     contents = inject_recipe_json(contents, as_schema_org)
-    contents = inject_meta(contents, meta_tags)
 
-    return contents
+    return inject_meta(contents, meta_tags)
 
 
 def response_404():
