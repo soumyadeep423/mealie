@@ -21,8 +21,6 @@ class ForcedTimeoutException(Exception):
     Raised when a request takes longer than the timeout value.
     """
 
-    ...
-
 
 class InvalidDomainError(Exception):
     """
