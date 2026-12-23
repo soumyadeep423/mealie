@@ -102,11 +102,7 @@ class AlchemyExporter(BaseService):
         foreign_table_name = fk.column.table.name
         foreign_field_name = fk.column.name
 
-        for row in db_dump.get(foreign_table_name, []):
-            if row[foreign_field_name] == fk_value:
-                return True
-
-        return False
+        return any(row[foreign_field_name] == fk_value for row in db_dump.get(foreign_table_name, []))
 
     def convert_types(self, data: dict) -> dict:
         """
