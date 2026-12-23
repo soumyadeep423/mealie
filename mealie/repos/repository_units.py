@@ -22,10 +22,7 @@ class RepositoryUnit(GroupRepositoryGeneric[IngredientUnitOut, IngredientUnitMod
             from .seed.seeders import IngredientUnitsSeeder
 
             ctx = get_locale_context()
-            if ctx:
-                locale = ctx[1].key
-            else:
-                locale = None
+            locale = ctx[1].key if ctx else None
 
             self._standardized_unit_map = {}
             locale_file = IngredientUnitsSeeder.get_file(locale=locale)
