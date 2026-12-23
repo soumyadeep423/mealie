@@ -461,18 +461,18 @@ class OpenAIService(BaseService):
             return content
 
         content_parts = [content]
-        for data_injection in data_injections:
-            content_parts.append(
-                dedent(
-                    f"""
+        content_parts.extend(
+            dedent(
+                f"""
                     ###
                     {data_injection.description}
                     ---
 
                     {data_injection.value}
                     """
-                )
             )
+            for data_injection in data_injections
+        )
         return "\n".join(content_parts)
 
     async def _get_raw_response(
