@@ -27,7 +27,7 @@ class GroupRecipeActionCreate(MealieModel):
     def validate_url_scheme(cls, url: str) -> str:
         """Validate that the URL uses a safe scheme to prevent XSS via javascript: URIs."""
         url_lower = url.lower().strip()
-        if not (url_lower.startswith("http://") or url_lower.startswith("https://")):
+        if not url_lower.startswith(("http://", "https://")):
             raise ValueError("URL must use http or https scheme")
         return url
 
