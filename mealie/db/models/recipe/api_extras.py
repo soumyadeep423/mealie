@@ -11,10 +11,7 @@ def api_extras(func):
     def wrapper(*args, **kwargs):
         extras = kwargs.pop("extras", None)
 
-        if extras is None:
-            extras = []
-        else:
-            extras = [{"key": key, "value": value} for key, value in extras.items()]
+        extras = [] if extras is None else [{"key": key, "value": value} for key, value in extras.items()]
 
         return func(*args, extras=extras, **kwargs)
 
